@@ -1,12 +1,12 @@
-export default function handler(req, res) {
+module.exports = function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json");
   return res.status(200).json({
-    name: "Multi-Source Scraper API (MovieBox + HydraHD + Vidrama)",
-    author: "VamxAPI / Vamz Spectre",
+    name: "MovieBox HD API",
+    author: "VamxAPI",
     description:
-      "Backend REST API multi-source: MovieBox HD (movie/series + direct MP4 subtitle), HydraHD (movie/series + 14 embed servers), dan Vidrama.asia (multi-provider short drama: Dramabox, StardustTV, FreeReels, dan 8+ provider lainnya).",
-    version: "1.1.0",
+      "Backend REST API untuk scraping MovieBox HD (home, trending, search, suggest, filter, ranking, detail, dan play direct MP4 + subtitle).",
+    version: "1.0.0",
     status: "ok",
     base_url: `https://${req.headers.host}`,
     example_output: {
@@ -21,31 +21,17 @@ export default function handler(req, res) {
       502: "Error dari server sumber atau timeout upstream",
     },
     endpoints: [
-      // ================= MOVIEBOX =================
-      { method: "GET", path: "/api/home", group: "moviebox", query: [], description: "Beranda MovieBox" },
-      { method: "GET", path: "/api/trending", group: "moviebox", query: ["page", "perPage"], description: "Trending MovieBox" },
-      { method: "GET", path: "/api/search", group: "moviebox", query: ["q", "page", "perPage", "subjectType"], description: "Search MovieBox" },
-      { method: "GET", path: "/api/suggest", group: "moviebox", query: ["q"], description: "Suggest MovieBox" },
-      { method: "GET", path: "/api/filter", group: "moviebox", query: ["genre", "country", "year", "sort", "channelId", "page", "perPage"], description: "Filter MovieBox" },
-      { method: "GET", path: "/api/filter-options", group: "moviebox", query: ["channelId"], description: "Opsi filter MovieBox" },
-      { method: "GET", path: "/api/ranking", group: "moviebox", query: ["id", "page", "perPage"], description: "Ranking MovieBox" },
-      { method: "GET", path: "/api/everyone-search", group: "moviebox", query: [], description: "Pencarian populer MovieBox" },
-      { method: "GET", path: "/api/recommendations", group: "moviebox", query: ["id", "page", "perPage"], description: "Rekomendasi MovieBox" },
-      { method: "GET", path: "/api/detail", group: "moviebox", query: ["id"], description: "Detail MovieBox" },
-      { method: "GET", path: "/api/play", group: "moviebox", query: ["id", "season", "episode", "detailPath"], description: "Stream MovieBox (MP4/HLS/DASH + subtitle)" },
-
-      // ================= HYDRAHD =================
-      { method: "GET", path: "/api/hydra/home", group: "hydrahd", query: [], description: "Beranda HydraHD (featured + cards)" },
-      { method: "GET", path: "/api/hydra/search", group: "hydrahd", query: ["q"], description: "Search HydraHD" },
-      { method: "GET", path: "/api/hydra/browse", group: "hydrahd", query: ["category", "page"], description: "Browse HydraHD (category: movies|tv-shows|series|popular)" },
-      { method: "GET", path: "/api/hydra/detail", group: "hydrahd", query: ["path", "season", "episode"], description: "Detail + 14 embed servers HydraHD" },
-
-      // ================= VIDRAMA =================
-      { method: "GET", path: "/api/vidrama/providers", group: "vidrama", query: [], description: "Daftar provider Vidrama.asia" },
-      { method: "GET", path: "/api/vidrama/home", group: "vidrama", query: ["provider"], description: "Home Vidrama (provider: all|dramabox|stardusttv|freereels|...)" },
-      { method: "GET", path: "/api/vidrama/search", group: "vidrama", query: ["q"], description: "Search lintas provider Vidrama" },
-      { method: "GET", path: "/api/vidrama/detail", group: "vidrama", query: ["provider", "id"], description: "Detail drama Vidrama" },
-      { method: "GET", path: "/api/vidrama/stream", group: "vidrama", query: ["provider", "id", "episode"], description: "Stream video episode Vidrama" },
+      { method: "GET", path: "/api/home", query: [], description: "Beranda MovieBox (platformList, operatingList, homeList)" },
+      { method: "GET", path: "/api/trending", query: ["page", "perPage"], description: "Daftar trending dengan paginasi" },
+      { method: "GET", path: "/api/search", query: ["q", "page", "perPage", "subjectType"], description: "Pencarian judul" },
+      { method: "GET", path: "/api/suggest", query: ["q"], description: "Saran pencarian (autocomplete)" },
+      { method: "GET", path: "/api/filter", query: ["genre", "country", "year", "sort", "channelId", "page", "perPage"], description: "Filter subjek" },
+      { method: "GET", path: "/api/filter-options", query: ["channelId"], description: "Opsi filter tersedia" },
+      { method: "GET", path: "/api/ranking", query: ["id", "page", "perPage"], description: "Daftar ranking konten" },
+      { method: "GET", path: "/api/everyone-search", query: [], description: "Daftar pencarian populer" },
+      { method: "GET", path: "/api/recommendations", query: ["id", "page", "perPage"], description: "Rekomendasi berdasarkan subjectId" },
+      { method: "GET", path: "/api/detail", query: ["id"], description: "Detail metadata subjek" },
+      { method: "GET", path: "/api/play", query: ["id", "season", "episode", "detailPath"], description: "Stream MP4/HLS/DASH + subtitle" },
     ],
   });
-}
+};
