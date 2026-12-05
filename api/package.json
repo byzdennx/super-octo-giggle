@@ -1,0 +1,9 @@
+{
+  "name": "moviebox-api",
+  "version": "1.0.0",
+  "description": "REST API scraper MovieBox HD untuk Vercel Serverless",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  }
+}
